@@ -30,17 +30,14 @@ public class LiteApp extends Application {
 
     // Komponen yang dipakai di lebih dari satu method
     private final ListView<Kegiatan> listKegiatan = new ListView<>();
-    private final ListView<String> listAntrean = new ListView<>();
     private final Label labelRingkas = new Label();
     private final Label labelInfo = new Label("Pilih kegiatan untuk melihat tenggatnya.");
-    private final Label labelPanggil = new Label("Belum ada yang dipanggil.");
     private final ProgressBar progres = new ProgressBar(0);
     private final Button tombolUrungkan = new Button();
     private final ComboBox<String> pilihJenis = new ComboBox<>();
     private final TextField inputNama = new TextField();
     private final TextField inputMataKuliah = new TextField();
     private final DatePicker inputTenggat = new DatePicker();
-    private final TextField inputAntrean = new TextField();
 
     @Override
     public void start(Stage stage) {
@@ -87,34 +84,16 @@ public class LiteApp extends Application {
                 labelInfo,
                 new HBox(8, tombolSelesai, tombolHapus, tombolUrungkan));
 
-        // ----- bagian kanan: antrean asistensi (Queue) -----
-        inputAntrean.setPromptText("Nama mahasiswa");
-        Button tombolMasuk = new Button("Masuk Antrean");
-        tombolMasuk.setOnAction(e -> masukAntrean());
-        Button tombolPanggil = new Button("Panggil Berikutnya");
-        tombolPanggil.setOnAction(e -> panggilBerikutnya());
-        VBox.setVgrow(listAntrean, Priority.ALWAYS);
-
-        VBox kanan = new VBox(10,
-                bagian("Antrean Asistensi"),
-                new HBox(8, inputAntrean, tombolMasuk),
-                listAntrean,
-                tombolPanggil,
-                labelPanggil);
-        kanan.setPrefWidth(300);
-
         // ----- susun semuanya -----
         BorderPane root = new BorderPane();
         root.setPadding(new Insets(16));
         root.setTop(atas);
         root.setCenter(kiri);
-        root.setRight(kanan);
         BorderPane.setMargin(atas, new Insets(0, 0, 12, 0));
-        BorderPane.setMargin(kanan, new Insets(0, 0, 0, 16));
 
         segarkan();
         stage.setTitle("LabFlow Lite");
-        stage.setScene(new Scene(root, 1000, 620));
+        stage.setScene(new Scene(root, 820, 620));
         stage.show();
     }
 
@@ -174,33 +153,11 @@ public class LiteApp extends Application {
         }
     }
 
-    private void masukAntrean() {
-        String nama = inputAntrean.getText().trim();
-        if (nama.isEmpty()) {
-            pesan("Isi nama mahasiswa dulu.");
-            return;
-        }
-        pengelola.masukAntrean(nama);
-        inputAntrean.clear();
-        segarkan();
-    }
-
-    private void panggilBerikutnya() {
-        String nama = pengelola.panggilBerikutnya();
-        if (nama == null) {
-            labelPanggil.setText("Antrean kosong.");
-        } else {
-            labelPanggil.setText("Sekarang dipanggil: " + nama);
-        }
-        segarkan();
-    }
-
     // ---------- menampilkan data ----------
 
     /** Menggambar ulang semua tampilan dari data di Pengelola. */
     private void segarkan() {
         listKegiatan.getItems().setAll(pengelola.getDaftar());
-        listAntrean.getItems().setAll(pengelola.getAntrean());
 
         int selesai = pengelola.hitungSelesai();
         int total = pengelola.getDaftar().size();

@@ -5,7 +5,7 @@ import java.time.LocalDate;
 /** Praktikum adalah sebuah Kegiatan (MODUL 6: pewarisan dengan extends). */
 public class Praktikum extends Kegiatan {
 
-    private final String mataKuliah;
+    private  String mataKuliah;
 
     public Praktikum(String nama, String mataKuliah, LocalDate tenggat) {
         super(nama, tenggat);               // memanggil konstruktor induk

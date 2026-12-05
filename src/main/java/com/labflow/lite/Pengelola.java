@@ -3,9 +3,7 @@ package com.labflow.lite;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Queue;
 import java.util.Stack;
 
 /**
@@ -16,10 +14,8 @@ public class Pengelola {
 
     private final List<Kegiatan> daftar = new ArrayList<>();      // berisi Praktikum dan Tugas sekaligus
     private final Stack<Kegiatan> sampah = new Stack<>();         // MODUL 7: Stack, untuk urungkan hapus
-    private final Queue<String> antrean = new LinkedList<>();     // MODUL 7: Queue, untuk antrean asistensi
 
     public List<Kegiatan> getDaftar() { return daftar; }
-    public Queue<String> getAntrean() { return antrean; }
 
     // ---------- kegiatan ----------
 
@@ -82,16 +78,5 @@ public class Pengelola {
         } else {
             return hari + " hari lagi";
         }
-    }
-
-    // ---------- antrean asistensi ----------
-
-    public void masukAntrean(String nama) {
-        antrean.add(nama);                  // masuk dari belakang
-    }
-
-    /** Memanggil orang PERTAMA di antrean (FIFO). Null kalau antrean kosong. */
-    public String panggilBerikutnya() {
-        return antrean.poll();              // poll = ambil dari depan
     }
 }
